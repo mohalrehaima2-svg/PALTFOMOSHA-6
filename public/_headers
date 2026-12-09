@@ -1,0 +1,15 @@
+# ترويسات Cloudflare Pages. تغطي كل المسارات.
+# السكربتات المضمّنة في index.html تتطلب 'unsafe-inline'؛ لا يوجد eval ولا مصادر خارجية سوى Supabase.
+# إن أضفت لاحقًا خطوطًا أو مكتبات من نطاق خارجي فأضفه هنا وإلا سيحجبه المتصفح.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+
+/sw.js
+  Cache-Control: no-cache
+
+/api/*
+  Cache-Control: no-store
