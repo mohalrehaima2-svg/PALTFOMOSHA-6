@@ -1,0 +1,15 @@
+{
+  "name": "osh-scan-backend",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "11.1.8"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.16",
+    "jsdom": "31.0.1"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

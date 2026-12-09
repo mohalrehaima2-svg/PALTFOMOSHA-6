@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A2A6B">
+<title>بوابة المعاهد والمؤسسات | الدرع الذكي</title>
+<link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:Tajawal;src:url('fonts/tajawal-arabic-400-normal.woff2') format('woff2');font-weight:400}
+@font-face{font-family:Tajawal;src:url('fonts/tajawal-arabic-700-normal.woff2') format('woff2');font-weight:700}
+:root{--bg:#EEF7FB;--card:#fff;--ink:#0E2A4A;--mut:#566A8F;--line:#CFE6EE;--blue:#1769E0;--n1:#04163F;--n2:#0A2A6B;--gd:#FFC21A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Arial,sans-serif;min-height:100vh}
+header{background:#fff;border-bottom:3px solid var(--blue);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:700}
+.brand img{width:44px;height:44px;object-fit:contain}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.back{color:var(--blue);text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:12px;background:#fff;font-weight:700;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:24px 16px 40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 28px #173b4210}
+h1{margin:0 0 8px;font-size:26px}
+p{line-height:1.8}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:700;background:var(--blue);color:#fff;cursor:pointer;font-size:16px}
+ul{padding-inline-start:20px;line-height:2}
+#err{display:none;background:#fdecec;color:#a22;border-radius:12px;padding:12px;margin-top:14px}
+#osh-cloud-launcher{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="logo.webp" alt="الدرع الذكي"><span>الدرع الذكي<small>بوابة المعاهد والمؤسسات</small></span></a>
+  <a class="back" href="index.html">العودة للتطبيق</a>
+</header>
+<main>
+  <section class="panel">
+    <h1>بوابة المعاهد والمؤسسات</h1>
+    <p>أنشئ معهدك، وأضف المدربين والمتدربين برمز انضمام، وأدر الدورات التدريبية ومتابعة التقدم من مكان واحد.</p>
+    <ul>
+      <li>سجّل الدخول أو أنشئ حساباً جديداً.</li>
+      <li>مدير المعهد: ينشئ المعهد ويحصل على رمز الانضمام.</li>
+      <li>المدرب والمتدرب: ينضمان بإدخال رمز الانضمام.</li>
+    </ul>
+    <button class="btn" id="openportal" type="button">فتح البوابة</button>
+    <div id="err" role="alert">تعذر تحميل الخدمة السحابية. تأكد من اتصالك بالإنترنت ثم أعد تحميل الصفحة.</div>
+  </section>
+  <section class="panel">
+    <p style="font-size:14px;color:var(--mut)">درجات الاختبارات في التطبيق سجل تدريبي للمتابعة وليست نتيجة معتمدة. <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="security.html">كيف نحمي بياناتك</a></p>
+  </section>
+</main>
+
+<script src="vendor/supabase-js-2.119.0.umd.js"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-cloud.js"></script>
+<script src="supabase-data.js"></script>
+<script src="supabase-account.js"></script>
+<script>
+(function () {
+  "use strict";
+  function openPortal() {
+    var b = document.getElementById("osh-cloud-launcher");
+    if (b) { b.click(); return true; }
+    document.getElementById("err").style.display = "block";
+    return false;
+  }
+  document.getElementById("openportal").addEventListener("click", openPortal);
+  window.addEventListener("load", function () { setTimeout(openPortal, 150); });
+})();
+</script>
+</body>
+</html>
