@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قاموس الصحة والسلامة المهنية | ثبّت التطبيق</title>
+<meta name="description" content="قاموس عربي إنجليزي للصحة والسلامة المهنية يعمل دون إنترنت، مع فحص مواقع العمل بالصور وتقارير سلامة معتمدة. ثبّته على جوالك في دقيقة.">
+<meta name="theme-color" content="#0B1B3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Tajawal;font-weight:400;font-display:swap;src:url(fonts/tajawal-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(fonts/tajawal-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(fonts/tajawal-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Tajawal;font-weight:800;font-display:swap;src:url(fonts/tajawal-arabic-800-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Tajawal;font-weight:400;font-display:swap;src:url(fonts/tajawal-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(fonts/tajawal-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(fonts/tajawal-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Tajawal;font-weight:800;font-display:swap;src:url(fonts/tajawal-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+
+:root{
+  --ink:#0B1B3A; --paper:#F4F7FC; --hivis:#FFC400; --blue:#1E6BFF;
+  --muted:#4A5A78; --line:#D3DCEC; --white:#fff;
+  --step-0:clamp(1rem,.96rem + .2vw,1.0625rem);
+  --step-1:clamp(1.125rem,1.05rem + .4vw,1.3125rem);
+  --step-2:clamp(1.5rem,1.2rem + 1.4vw,2.125rem);
+  --step-3:clamp(2rem,1.4rem + 2.6vw,3rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--step-0)/1.8 Tajawal,system-ui,"Segoe UI",Tahoma,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+
+/* الترويسة */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:700;font-size:var(--step-1)}
+.brand img{width:40px;height:40px;object-fit:contain}
+.top a.link{font-weight:500;text-decoration:none;border-bottom:2px solid var(--hivis);padding-bottom:2px}
+
+/* البطل */
+.hero{display:grid;gap:clamp(1.5rem,4vw,4rem);grid-template-columns:1.05fr .95fr;align-items:center;padding-block:clamp(1.5rem,5vw,4.5rem)}
+h1{font-size:var(--step-3);line-height:1.25;font-weight:800;margin:0 0 1rem;letter-spacing:0}
+.lead{font-size:var(--step-1);color:var(--muted);margin:0 0 1.75rem;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.55rem 1.5rem;border-radius:10px;font:700 var(--step-0)/1.2 Tajawal,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer}
+.btn-main{background:var(--hivis);color:var(--ink)}
+.btn-main:hover{background:#FFD23F}
+.btn-alt{background:transparent;color:var(--ink)}
+.btn-alt:hover{background:var(--ink);color:var(--white)}
+.fine{margin:1rem 0 0;font-size:.9rem;color:var(--muted)}
+
+/* بطاقة القاموس: العنصر المميز الوحيد */
+.entry{background:var(--white);border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 var(--ink)}
+.entry::before{content:"";display:block;height:14px;background:repeating-linear-gradient(-45deg,var(--hivis) 0 14px,var(--ink) 14px 28px)}
+.entry-main{padding:1.5rem 1.5rem 1.25rem;border-bottom:1px solid var(--line)}
+.entry-main .en{display:block;font:800 clamp(1.9rem,1.2rem + 3vw,3rem)/1.1 Tajawal,sans-serif;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.entry-main .ar{display:block;margin-top:.5rem;font:700 clamp(1.5rem,1.1rem + 1.8vw,2.1rem)/1.4 Tajawal,sans-serif;color:var(--blue)}
+.entry ul{list-style:none;margin:0;padding:0}
+.entry li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 1.5rem;border-bottom:1px solid var(--line)}
+.entry li:last-child{border-bottom:0}
+.entry li .en{font-weight:700;direction:ltr}
+.entry li .ar{color:var(--muted);text-align:left}
+@media (prefers-reduced-motion:no-preference){
+  .entry-main,.entry li{opacity:0;transform:translateY(8px);animation:rise .5s ease-out forwards}
+  .entry-main{animation-delay:.1s}
+  .entry li:nth-child(1){animation-delay:.35s}.entry li:nth-child(2){animation-delay:.5s}.entry li:nth-child(3){animation-delay:.65s}
+  @keyframes rise{to{opacity:1;transform:none}}
+}
+
+/* الفوائد الثلاث */
+.benefits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink)}
+.benefits li{padding:1.75rem clamp(1rem,2.5vw,2rem)}
+.benefits li+li{border-inline-start:1px solid var(--line)}
+.benefits svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.75rem}
+.benefits h2{font-size:var(--step-1);margin:0 0 .35rem;font-weight:800;line-height:1.4}
+.benefits p{margin:0;color:var(--muted);line-height:1.8}
+.benefits .tag{display:inline-block;margin-top:.6rem;font-size:.85rem;font-weight:500;background:var(--hivis);padding:.05rem .6rem;border-radius:99px}
+
+/* التثبيت */
+.install{padding-block:clamp(2.5rem,6vw,5rem)}
+.install h2{font-size:var(--step-2);font-weight:800;margin:0 0 .4rem;line-height:1.3}
+.install .sub{color:var(--muted);margin:0 0 2rem}
+.install-grid{display:grid;grid-template-columns:240px 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.qr{background:var(--white);border:2px solid var(--ink);border-radius:14px;padding:1rem;text-align:center}
+.qr-box{background:#fff;padding:.5rem;line-height:0}
+.qr-box svg{width:100%;height:auto;display:block}
+.qr p{margin:.75rem 0 0;font-weight:700;line-height:1.5}
+.qr small{display:block;margin-top:.35rem;font-weight:400;color:var(--muted);font-size:.8rem;direction:ltr;overflow-wrap:anywhere;line-height:1.4}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab{min-height:44px;padding:.4rem 1.2rem;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 var(--step-0)/1 Tajawal,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--white)}
+.panel[hidden]{display:none}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:.9rem 3.2rem .9rem 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:.85rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--hivis);border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;line-height:1}
+.steps b{font-weight:700}
+.now{margin-top:1.5rem}
+.now[hidden]{display:none}
+.after{margin:1.5rem 0 0;padding:1rem 1.25rem;background:var(--white);border-inline-start:6px solid var(--hivis);border-radius:6px}
+
+/* التذييل */
+footer{background:var(--ink);color:#DCE5F7;margin-top:1rem}
+footer .wrap{padding-block:2rem;display:grid;gap:1rem}
+footer .by{font-weight:700;color:var(--white);margin:0}
+footer .meta{margin:0;line-height:1.9}
+footer a{color:var(--hivis)}
+footer nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .benefits{grid-template-columns:1fr}
+  .benefits li+li{border-inline-start:0;border-top:1px solid var(--line)}
+  .install-grid{grid-template-columns:1fr}
+  .qr{max-width:260px}
+  .entry{box-shadow:5px 5px 0 var(--ink)}
+}
+@media (max-width:520px){ .qr-wrap{display:none} .install-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="./"><img src="shield.webp" alt="" width="40" height="40"><span>قاموس السلامة المهنية</span></a>
+  <a class="link" href="#install">ثبّت التطبيق</a>
+</header>
+
+<main>
+  <section class="wrap hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">مصطلحات السلامة المهنية بالعربية والإنجليزية، في جيبك</h1>
+      <p class="lead">قاموس يعمل دون إنترنت بعد أول فتح، مع أدوات لفحص مواقع العمل وإصدار تقارير السلامة.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="./">افتح القاموس</a>
+        <a class="btn btn-alt" href="#install">ثبّت التطبيق</a>
+      </div>
+      <p class="fine">نسخة مجانية تتضمن عيّنة من القاموس.</p>
+    </div>
+
+    <div class="entry" aria-label="أمثلة من القاموس">
+      <div class="entry-main">
+        <span class="en" lang="en" dir="ltr">Risk assessment</span>
+        <span class="ar">تقييم المخاطر</span>
+      </div>
+      <ul>
+        <li><span class="en" lang="en" dir="ltr">PPE</span><span class="ar">أدوات الحماية الشخصية</span></li>
+        <li><span class="en" lang="en" dir="ltr">Near Miss</span><span class="ar">حادث الوشيك</span></li>
+        <li><span class="en" lang="en" dir="ltr">Full-Body Harness</span><span class="ar">حزام الجسم الكامل</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="مزايا التطبيق">
+    <ul class="benefits">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M8 7.5h7M8 11h5"/></svg>
+        <h2>ابحث بلغتين، حتى دون إنترنت</h2>
+        <p>مصطلحات واختصارات وهيئات السلامة في مكان واحد. بعد أول فتح يعمل التطبيق في الموقع حتى لو انقطعت الشبكة.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.3-2h6l1.3 2h1.2A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-9Z"/><circle cx="12" cy="13" r="3.2"/></svg>
+        <h2>صوّر الموقع، واحصل على اقتراح بالمخاطر</h2>
+        <p>يقترح الذكاء الاصطناعي المخاطر الظاهرة في الصورة بمصطلحاتها. الاقتراح للمراجعة، والقرار للمختص.</p>
+        <span class="tag">للمشتركين</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14.5 3v4.5H19"/><path d="m9.5 14.5 2 2 3.5-4"/></svg>
+        <h2>أصدر تقرير سلامة معتمدًا</h2>
+        <p>من المسودة إلى المراجعة ثم الاعتماد، مع سجل لكل خطوة. مصمم للمعاهد وفرق التفتيش.</p>
+        <span class="tag">للمعاهد</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap install" id="install" aria-labelledby="inst-h">
+    <h2 id="inst-h">ثبّته على جهازك في دقيقة</h2>
+    <p class="sub">لا حاجة لمتجر التطبيقات. التثبيت من المتصفح مباشرة.</p>
+
+    <div class="install-grid">
+      <div class="qr-wrap">
+        <div class="qr">
+          <div class="qr-box" id="qr" role="img" aria-label="رمز QR لفتح التطبيق"></div>
+          <p>امسح الرمز بكاميرا جوالك</p>
+          <small id="qr-url"></small>
+        </div>
+      </div>
+
+      <div>
+        <div class="tabs" role="tablist" aria-label="نوع الجهاز">
+          <button class="tab" role="tab" id="t-android" aria-controls="p-android" aria-selected="false">أندرويد</button>
+          <button class="tab" role="tab" id="t-ios" aria-controls="p-ios" aria-selected="false">آيفون وآيباد</button>
+          <button class="tab" role="tab" id="t-desktop" aria-controls="p-desktop" aria-selected="false">الحاسوب</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-android" aria-labelledby="t-android" hidden>
+          <ol class="steps">
+            <li>افتح الرابط في متصفح <b>Chrome</b>.</li>
+            <li>اضغط قائمة النقاط الثلاث <b>⋮</b> ثم <b>تثبيت التطبيق</b> (أو <b>إضافة إلى الشاشة الرئيسية</b>).</li>
+            <li>أكّد التثبيت، ثم افتح التطبيق من شاشتك الرئيسية.</li>
+          </ol>
+        </div>
+        <div class="panel" role="tabpanel" id="p-ios" aria-labelledby="t-ios" hidden>
+          <ol class="steps">
+            <li>افتح الرابط في متصفح <b>Safari</b>.</li>
+            <li>اضغط زر المشاركة، ثم اختر <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+            <li>اضغط <b>إضافة</b>، ثم افتح التطبيق من شاشتك الرئيسية.</li>
+          </ol>
+        </div>
+        <div class="panel" role="tabpanel" id="p-desktop" aria-labelledby="t-desktop" hidden>
+          <ol class="steps">
+            <li>افتح الرابط في <b>Chrome</b> أو <b>Edge</b>.</li>
+            <li>اضغط أيقونة التثبيت في يسار شريط العنوان.</li>
+            <li>اضغط <b>تثبيت</b>، فيفتح التطبيق في نافذة مستقلة.</li>
+          </ol>
+        </div>
+
+        <div class="now" id="now" hidden>
+          <button class="btn btn-main" id="now-btn" type="button">ثبّت الآن</button>
+        </div>
+        <p class="after">افتح التطبيق مرة واحدة وأنت متصل بالإنترنت، ليحفظ القاموس على جهازك ويعمل بعدها دون اتصال.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="by">إعداد: د. محمد الرحيمة آدم ابراهيم</p>
+    <p class="meta"><a href="mailto:mohalrehaima@gmail.com">mohalrehaima@gmail.com</a></p>
+    <nav aria-label="روابط قانونية">
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="terms.html">الشروط والأحكام</a>
+      <a href="security.html">الأمان</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="vendor/qrcode.js"></script>
+<script>
+(function(){
+  var appUrl = new URL("./", location.href).href;
+
+  // رمز QR يشير إلى جذر التطبيق على النطاق الذي رُفعت عليه الصفحة
+  try{
+    var qr = qrcode(0, "M"); qr.addData(appUrl); qr.make();
+    var n = qr.getModuleCount(), cell = 8, size = (n + 2) * cell, svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/>';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) svg += '<rect x="' + (c + 1) * cell + '" y="' + (r + 1) * cell + '" width="' + cell + '" height="' + cell + '" fill="#0B1B3A"/>';
+    document.getElementById("qr").innerHTML = svg + "</svg>";
+  }catch(e){ var w = document.querySelector(".qr-wrap"); if (w) w.style.display = "none"; }
+  document.getElementById("qr-url").textContent = appUrl.replace(/^https?:\/\//, "");
+
+  // تبويبات الأجهزة: يُختار تبويب جهاز الزائر تلقائيًا
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var current = isIOS ? "ios" : /Android/i.test(ua) ? "android" : "desktop";
+  var tabs = ["android", "ios", "desktop"];
+  function show(id){
+    tabs.forEach(function(t){
+      var sel = t === id;
+      var b = document.getElementById("t-" + t);
+      b.setAttribute("aria-selected", sel ? "true" : "false");
+      b.tabIndex = sel ? 0 : -1;
+      document.getElementById("p-" + t).hidden = !sel;
+    });
+  }
+  tabs.forEach(function(t, i){
+    var b = document.getElementById("t-" + t);
+    b.addEventListener("click", function(){ show(t); });
+    b.addEventListener("keydown", function(e){
+      var d = e.key === "ArrowLeft" ? 1 : e.key === "ArrowRight" ? -1 : 0; // الاتجاه معكوس في RTL
+      if (!d) return;
+      var next = tabs[(i + d + tabs.length) % tabs.length]; show(next); document.getElementById("t-" + next).focus();
+    });
+  });
+  show(current);
+
+  // زر «ثبّت الآن» يظهر فقط حين يسمح المتصفح بالتثبيت المباشر
+  var deferred = null, now = document.getElementById("now");
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferred = e; now.hidden = false; });
+  document.getElementById("now-btn").addEventListener("click", function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; now.hidden = true; });
+  });
+  window.addEventListener("appinstalled", function(){ now.hidden = true; });
+})();
+</script>
+</body>
+</html>
